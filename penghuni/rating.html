@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rating & Saran — Penghuni</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            KosManager
+        </div>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tagihan.html">Tagihan</a></li>
+            <li><a href="rating.html" class="active">Rating & Saran</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+        <div class="user-badge"><span id="userName">Penghuni</span><button onclick="logout()">Keluar</button></div>
+    </nav>
+
+    <div class="container">
+        <h1>Rating & Saran</h1>
+        <p class="subtitle">Bantu kami meningkatkan kualitas kos dengan masukan Anda</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Beri Rating</h2>
+                <p style="font-size:13px;color:var(--teks-lembut);margin-bottom:8px">Seberapa puas Anda dengan kos ini?</p>
+                <div class="stars" id="stars" role="radiogroup" aria-label="Rating bintang">
+                    <button class="star" onclick="setRating(1)" aria-label="1 bintang">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button class="star" onclick="setRating(2)" aria-label="2 bintang">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button class="star" onclick="setRating(3)" aria-label="3 bintang">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button class="star" onclick="setRating(4)" aria-label="4 bintang">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                    <button class="star" onclick="setRating(5)" aria-label="5 bintang">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </button>
+                </div>
+                <p style="text-align:center;font-weight:500;color:var(--teks-lembut);margin-bottom:16px" id="ratingText">Belum ada rating dipilih</p>
+
+                <div class="form-group">
+                    <label for="saran">Saran atau kritik</label>
+                    <textarea id="saran" rows="6" placeholder="Tulis saran atau kritik Anda untuk kos ini"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="kirimRating()">Kirim Rating & Saran</button>
+            </div>
+
+            <div class="card">
+                <h2>Rating Sebelumnya</h2>
+                <div style="background:var(--bg);padding:14px;border-radius:8px;margin-bottom:10px;border:1px solid var(--garis)">
+                    <p style="font-size:13px;color:var(--aksen);margin-bottom:6px">4 dari 5 bintang</p>
+                    <p style="font-size:13px;color:var(--teks);font-style:italic">"Fasilitas kos sudah bagus, tetapi WiFi di lantai 2 agak lambat."</p>
+                    <p style="font-size:11px;color:var(--teks-lembut);margin-top:6px">Dikirim 5 Desember 2025</p>
+                </div>
+                <div style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--garis)">
+                    <p style="font-size:13px;color:var(--aksen);margin-bottom:6px">5 dari 5 bintang</p>
+                    <p style="font-size:13px;color:var(--teks);font-style:italic">"Pelayanan ramah, kamar bersih, dan aman."</p>
+                    <p style="font-size:11px;color:var(--teks-lembut);margin-top:6px">Dikirim 5 November 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>KosManager — Penghuni</footer>
+    <script src="../script.js"></script>
+    <script>
+        checkAuth('penghuni');
+        let currentRating = 0;
+        function setRating(n) {
+            currentRating = n;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((s, i) => s.classList.toggle('active', i < n));
+            const labels = ['','Sangat buruk','Buruk','Cukup','Bagus','Sangat bagus'];
+            document.getElementById('ratingText').textContent = `${n} dari 5 — ${labels[n]}`;
+        }
+        function kirimRating() {
+            if (currentRating === 0) { alert('Silakan pilih rating terlebih dahulu.'); return; }
+            const saran = document.getElementById('saran').value.trim();
+            if (!saran) { alert('Saran atau kritik wajib diisi.'); return; }
+            alert(`Rating ${currentRating}/5 dan saran berhasil dikirim. Anda sekarang dapat melakukan pembayaran kos.`);
+            setTimeout(() => window.location.href = 'tagihan.html', 800);
+        }
+    </script>
+</body>
+</html>
