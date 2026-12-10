@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Kos — Admin</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            KosManager
+        </div>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="pembelian.html">Pembelian</a></li>
+            <li><a href="tagihan.html">Tagihan</a></li>
+            <li><a href="informasi-kos.html" class="active">Info Kos</a></li>
+            <li><a href="akuntansi.html">Akuntansi</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+        <div class="user-badge"><span>Admin</span><button onclick="logout()">Keluar</button></div>
+    </nav>
+
+    <div class="container">
+        <h1>Informasi Kos</h1>
+        <p class="subtitle">Status kamar dan daftar akun penghuni</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </div>
+                <div class="stat-info"><h3>12</h3><p>Total Kamar</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon hijau" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="stat-info"><h3 id="statTerisi">10</h3><p>Terisi</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon merah" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div class="stat-info"><h3 id="statKosong">2</h3><p>Kosong</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Daftar Akun Penghuni</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-ghost" onclick="resetSemuaPassword()">Reset Semua Password</button>
+                    <button class="btn btn-primary" onclick="bukaModalPenghuni()">Tambah Penghuni</button>
+                </div>
+            </div>
+            <div class="alert-box alert-warning">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Demo lokal: password tersimpan sebagai teks biasa di browser. Untuk produksi gunakan backend dengan hashing.</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>No</th><th>Nama</th><th>Kamar</th><th>No. HP</th><th>Username</th><th>Password</th><th>Status</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody id="tabelPenghuni"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Denah Kamar</h2>
+            <div class="room-grid">
+                <div class="room-card occupied"><div class="room-number">A-01</div><div class="room-status">Terisi</div><div class="room-tenant">Andi Santoso</div></div>
+                <div class="room-card occupied"><div class="room-number">A-02</div><div class="room-status">Terisi</div><div class="room-tenant">Budi Hartono</div></div>
+                <div class="room-card occupied"><div class="room-number">A-03</div><div class="room-status">Terisi</div><div class="room-tenant">Fajar Nugroho</div></div>
+                <div class="room-card occupied"><div class="room-number">A-04</div><div class="room-status">Terisi</div><div class="room-tenant">Hendra Wijaya</div></div>
+                <div class="room-card occupied"><div class="room-number">B-01</div><div class="room-status">Terisi</div><div class="room-tenant">Citra Dewi</div></div>
+                <div class="room-card occupied"><div class="room-number">B-02</div><div class="room-status">Terisi</div><div class="room-tenant">Dedi Kurniawan</div></div>
+                <div class="room-card occupied"><div class="room-number">B-03</div><div class="room-status">Terisi</div><div class="room-tenant">Eka Putri</div></div>
+                <div class="room-card occupied"><div class="room-number">B-04</div><div class="room-status">Terisi</div><div class="room-tenant">Gita Rahma</div></div>
+                <div class="room-card occupied"><div class="room-number">C-01</div><div class="room-status">Terisi</div><div class="room-tenant">Iwan Setiawan</div></div>
+                <div class="room-card occupied"><div class="room-number">C-02</div><div class="room-status">Terisi</div><div class="room-tenant">Joko Susilo</div></div>
+                <div class="room-card empty"><div class="room-number">C-03</div><div class="room-status">Kosong</div><div class="room-tenant">—</div></div>
+                <div class="room-card empty"><div class="room-number">C-04</div><div class="room-status">Kosong</div><div class="room-tenant">—</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal tambah -->
+    <div id="modalPenghuni" class="modal-overlay">
+        <div class="modal-box">
+            <h2 style="margin-bottom:16px">Tambah Penghuni Baru</h2>
+            <div id="formTambah">
+                <div class="form-group"><label for="inputNama">Nama Lengkap</label><input type="text" id="inputNama" placeholder="Contoh: Andi Santoso"></div>
+                <div class="form-group"><label for="inputKamar">Nomor Kamar</label><input type="text" id="inputKamar" placeholder="Contoh: A-01"></div>
+                <div class="form-group"><label for="inputHP">No. HP</label><input type="text" id="inputHP" placeholder="Contoh: 081234567890"></div>
+                <p style="font-size:12px;color:var(--teks-lembut);margin-bottom:14px">Username dan password dibuat otomatis oleh sistem.</p>
+                <div style="display:flex;gap:10px">
+                    <button class="btn btn-primary btn-block" onclick="prosesTambah()">Simpan</button>
+                    <button class="btn btn-ghost btn-block" onclick="tutupModal()">Batal</button>
+                </div>
+            </div>
+            <div id="hasilAkun" style="display:none">
+                <div class="alert-box alert-success">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Penghuni berhasil ditambahkan. Berikan akun ini ke penghuni.</span>
+                </div>
+                <table style="font-size:14px;margin-bottom:16px">
+                    <tr><td style="padding:6px 0"><strong>Username</strong></td><td style="padding:6px 0"><code id="outUsername"></code></td></tr>
+                    <tr><td style="padding:6px 0"><strong>Password</strong></td><td style="padding:6px 0"><code id="outPassword"></code></td></tr>
+                </table>
+                <button class="btn btn-primary btn-block" onclick="tutupModal()">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal edit -->
+    <div id="modalEdit" class="modal-overlay">
+        <div class="modal-box">
+            <h2 style="margin-bottom:4px">Edit Akun Penghuni</h2>
+            <p style="font-size:13px;color:var(--teks-lembut);margin-bottom:16px">Penghuni: <strong id="editNama"></strong></p>
+            <div class="form-group"><label for="editUsername">Username</label><input type="text" id="editUsername"></div>
+            <div class="form-group">
+                <label for="editPassword">Password</label>
+                <div style="display:flex;gap:8px">
+                    <input type="text" id="editPassword" style="flex:1">
+                    <button class="btn btn-aksen" onclick="regeneratePassword()" aria-label="Generate password baru">Acak</button>
+                </div>
+                <p style="font-size:11px;color:var(--teks-lembut);margin-top:6px">Klik "Acak" untuk membuat password baru.</p>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:8px">
+                <button class="btn btn-primary btn-block" onclick="simpanEdit()">Simpan</button>
+                <button class="btn btn-ghost btn-block" onclick="tutupModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>KosManager — Panel Admin</footer>
+    <script src="../script.js"></script>
+    <script>
+        checkAuth('admin');
+        renderTabelPenghuni();
+
+        function renderTabelPenghuni() {
+            const list = getDaftarPenghuni();
+            const tbody = document.getElementById('tabelPenghuni');
+            const statTerisi = document.getElementById('statTerisi');
+            const statKosong = document.getElementById('statKosong');
+
+            statTerisi.textContent = 10 + list.length;
+            statKosong.textContent = Math.max(0, 12 - (10 + list.length));
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:20px">Belum ada penghuni baru. Klik "Tambah Penghuni".</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = list.map((p, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${p.nama}</td>
+                    <td>${p.kamar}</td>
+                    <td>${p.hp}</td>
+                    <td><code>${p.username}</code></td>
+                    <td><code>${p.password}</code></td>
+                    <td><span class="badge success">${p.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-ghost" onclick="bukaEdit(${p.id})">Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="prosesHapus(${p.id})">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function bukaModalPenghuni() {
+            document.getElementById('formTambah').style.display = 'block';
+            document.getElementById('hasilAkun').style.display = 'none';
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputKamar').value = '';
+            document.getElementById('inputHP').value = '';
+            document.getElementById('modalPenghuni').classList.add('open');
+        }
+        function tutupModal() {
+            document.getElementById('modalPenghuni').classList.remove('open');
+            document.getElementById('modalEdit').classList.remove('open');
+        }
+        function prosesTambah() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const kamar = document.getElementById('inputKamar').value.trim();
+            const hp = document.getElementById('inputHP').value.trim();
+            if (!nama || !kamar || !hp) { alert('Semua kolom wajib diisi.'); return; }
+            const baru = tambahPenghuni(nama, kamar, hp);
+            document.getElementById('outUsername').textContent = baru.username;
+            document.getElementById('outPassword').textContent = baru.password;
+            document.getElementById('formTambah').style.display = 'none';
+            document.getElementById('hasilAkun').style.display = 'block';
+            renderTabelPenghuni();
+        }
+        function prosesHapus(id) {
+            if (confirm('Hapus penghuni ini?')) { hapusPenghuni(id); renderTabelPenghuni(); }
+        }
+
+        let editId = null;
+        function bukaEdit(id) {
+            const p = getDaftarPenghuni().find(x => x.id === id);
+            if (!p) return;
+            editId = id;
+            document.getElementById('editNama').textContent = p.nama;
+            document.getElementById('editUsername').value = p.username;
+            document.getElementById('editPassword').value = p.password;
+            document.getElementById('modalEdit').classList.add('open');
+        }
+        function simpanEdit() {
+            const un = document.getElementById('editUsername').value.trim();
+            const pw = document.getElementById('editPassword').value.trim();
+            if (!un || !pw) { alert('Username dan password tidak boleh kosong.'); return; }
+            const list = getDaftarPenghuni();
+            if (list.some(p => p.id !== editId && p.username === un)) {
+                alert('Username sudah dipakai penghuni lain.'); return;
+            }
+            const idx = list.findIndex(p => p.id === editId);
+            list[idx].username = un;
+            list[idx].password = pw;
+            simpanDaftarPenghuni(list);
+            tutupModal();
+            renderTabelPenghuni();
+        }
+        function regeneratePassword() {
+            document.getElementById('editPassword').value = generatePassword();
+        }
+        function resetSemuaPassword() {
+            if (!confirm('Generate ulang password untuk semua penghuni?')) return;
+            const list = getDaftarPenghuni();
+            list.forEach(p => p.password = generatePassword());
+            simpanDaftarPenghuni(list);
+            renderTabelPenghuni();
+        }
+    </script>
+</body>
+</html>
