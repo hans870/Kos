@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akuntansi — Admin</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            KosManager
+        </div>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="pembelian.html">Pembelian</a></li>
+            <li><a href="tagihan.html">Tagihan</a></li>
+            <li><a href="informasi-kos.html">Info Kos</a></li>
+            <li><a href="akuntansi.html" class="active">Akuntansi</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+        <div class="user-badge"><span>Admin</span><button onclick="logout()">Keluar</button></div>
+    </nav>
+
+    <div class="container">
+        <h1>Laporan Akuntansi</h1>
+        <p class="subtitle">Ringkasan keuangan periode Desember 2025</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+                </div>
+                <div class="stat-info"><h3>Rp 50 jt</h3><p>Modal Awal</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon hijau" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="stat-info"><h3>Rp 15 jt</h3><p>Pemasukan</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon merah" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                </div>
+                <div class="stat-info"><h3>Rp 3,5 jt</h3><p>Pengeluaran</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon aksen" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <div class="stat-info"><h3>Rp 61,5 jt</h3><p>Saldo Akhir</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Perbandingan Keuangan</h2>
+            <div class="chart-row">
+                <!-- Pie SVG: modal 50jt (72.4%), pemasukan 15jt (21.7%), pengeluaran 3.5jt (5.1%) total 68.5jt -->
+                <svg class="chart-svg" viewBox="0 0 100 100" role="img" aria-label="Diagram lingkaran perbandingan modal, pemasukan, dan pengeluaran">
+                    <!-- Modal: 260.7deg, warna biru -->
+                    <circle cx="50" cy="50" r="40" fill="#1e5f8e"
+                        stroke="#1e5f8e" stroke-width="0"
+                        stroke-dasharray="174.4 251.3" stroke-dashoffset="0"
+                        transform="rotate(-90 50 50)"/>
+                    <!-- Pemasukan: 78deg, warna hijau -->
+                    <circle cx="50" cy="50" r="40" fill="#2f855a"
+                        stroke="#2f855a" stroke-width="0"
+                        stroke-dasharray="52.2 251.3" stroke-dashoffset="-174.4"
+                        transform="rotate(-90 50 50)"/>
+                    <!-- Pengeluaran: 18.4deg, warna aksen -->
+                    <circle cx="50" cy="50" r="40" fill="#e8894a"
+                        stroke="#e8894a" stroke-width="0"
+                        stroke-dasharray="12.3 251.3" stroke-dashoffset="-226.6"
+                        transform="rotate(-90 50 50)"/>
+                    <!-- Lubang tengah (donut) -->
+                    <circle cx="50" cy="50" r="22" fill="#ffffff"/>
+                    <text x="50" y="48" text-anchor="middle" font-size="7" font-family="Inter" fill="#64748b">Total</text>
+                    <text x="50" y="57" text-anchor="middle" font-size="9" font-weight="600" font-family="Inter" fill="#1e293b">Rp 68,5 jt</text>
+                </svg>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background:#1e5f8e"></div>
+                        <span class="legend-label">Modal Awal</span>
+                        <span class="legend-value">Rp 50.000.000</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background:#2f855a"></div>
+                        <span class="legend-label">Pemasukan</span>
+                        <span class="legend-value">Rp 15.000.000</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background:#e8894a"></div>
+                        <span class="legend-label">Pengeluaran</span>
+                        <span class="legend-value">Rp 3.500.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Rincian Pemasukan</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead>
+                        <tbody>
+                            <tr><td>Sewa kamar (10 penghuni)</td><td class="text-green">Rp 15.000.000</td></tr>
+                            <tr class="total-row"><td>Total</td><td class="text-green">Rp 15.000.000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Rincian Pengeluaran</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead>
+                        <tbody>
+                            <tr><td>Listrik</td><td class="text-red">Rp 800.000</td></tr>
+                            <tr><td>Air</td><td class="text-red">Rp 400.000</td></tr>
+                            <tr><td>Gaji petugas</td><td class="text-red">Rp 1.500.000</td></tr>
+                            <tr><td>Maintenance</td><td class="text-red">Rp 300.000</td></tr>
+                            <tr><td>Internet</td><td class="text-red">Rp 500.000</td></tr>
+                            <tr class="total-row"><td>Total</td><td class="text-red">Rp 3.500.000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>KosManager — Panel Admin</footer>
+    <script src="../script.js"></script>
+    <script>checkAuth('admin');</script>
+</body>
+</html>
