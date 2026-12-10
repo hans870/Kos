@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagihan — Admin</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            KosManager
+        </div>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="pembelian.html">Pembelian</a></li>
+            <li><a href="tagihan.html" class="active">Tagihan</a></li>
+            <li><a href="informasi-kos.html">Info Kos</a></li>
+            <li><a href="akuntansi.html">Akuntansi</a></li>
+            <li><a href="profil.html">Profil</a></li>
+        </ul>
+        <div class="user-badge"><span>Admin</span><button onclick="logout()">Keluar</button></div>
+    </nav>
+
+    <div class="container">
+        <h1>Manajemen Tagihan</h1>
+        <p class="subtitle">Kelola dan kirim tagihan ke semua penghuni sekaligus</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon hijau" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="stat-info"><h3>7</h3><p>Lunas</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon aksen" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="stat-info"><h3>2</h3><p>Menunggu</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon merah" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+                <div class="stat-info"><h3>1</h3><p>Belum Bayar</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Aksi Massal</h2>
+            <p style="margin-bottom:14px;color:var(--teks-lembut);font-size:13px">
+                Kirim tagihan kos bulan ini secara otomatis ke seluruh penghuni.
+            </p>
+            <button class="btn btn-primary" onclick="kirimTagihanMassal()">Kirim Tagihan ke Semua Penghuni</button>
+        </div>
+
+        <div class="card">
+            <h2>Daftar Tagihan — Desember 2025</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>No</th><th>Penghuni</th><th>Kamar</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Andi Santoso</td><td>A-01</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>2</td><td>Budi Hartono</td><td>A-02</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>3</td><td>Citra Dewi</td><td>B-01</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge warning">Menunggu</span></td><td><button class="btn btn-sm btn-aksen" onclick="alert('Pembayaran dikonfirmasi')">Konfirmasi</button></td></tr>
+                        <tr><td>4</td><td>Dedi Kurniawan</td><td>B-02</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge danger">Belum Bayar</span></td><td><button class="btn btn-sm btn-ghost" onclick="alert('Pengingat dikirim')">Ingatkan</button></td></tr>
+                        <tr><td>5</td><td>Eka Putri</td><td>B-03</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>6</td><td>Fajar Nugroho</td><td>A-03</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>7</td><td>Gita Rahma</td><td>B-04</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>8</td><td>Hendra Wijaya</td><td>A-04</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                        <tr><td>9</td><td>Iwan Setiawan</td><td>C-01</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge warning">Menunggu</span></td><td><button class="btn btn-sm btn-aksen" onclick="alert('Pembayaran dikonfirmasi')">Konfirmasi</button></td></tr>
+                        <tr><td>10</td><td>Joko Susilo</td><td>C-02</td><td>Rp 1.500.000</td><td>10/12/2025</td><td><span class="badge success">Lunas</span></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <footer>KosManager — Panel Admin</footer>
+    <script src="../script.js"></script>
+    <script>
+        checkAuth('admin');
+        function kirimTagihanMassal() {
+            if (confirm('Kirim tagihan ke 10 penghuni sekaligus?')) {
+                alert('Tagihan berhasil dikirim ke seluruh penghuni.');
+            }
+        }
+    </script>
+</body>
+</html>
