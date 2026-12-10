@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — KosManager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+        </div>
+        <h1>KosManager</h1>
+        <p class="login-subtitle">Sistem Manajemen Kos-Kosan</p>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="role">Masuk sebagai</label>
+                <select id="role" required>
+                    <option value="">Pilih peran</option>
+                    <option value="admin">Admin</option>
+                    <option value="penghuni">Penghuni</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+
+        <div class="login-info">
+            <strong>Akun demo:</strong><br>
+            Admin — <code>admin</code> / <code>admin123</code><br>
+            Penghuni — <code>andi</code> / <code>penghuni123</code>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
